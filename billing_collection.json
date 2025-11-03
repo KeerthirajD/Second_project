@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Billing APIs (Sale, Purchase, Transaction)",
+    "_postman_id": "12345-67890",
+    "description": "Postman collection for Sale, Purchase, and Transaction APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "Create Sale",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:5000/api/sales", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "sales"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sale\": { \"invoice_number\": \"INV001\", \"total_amount\": 500 },\n  \"items\": [ { \"product_id\": \"P1\", \"quantity\": 2, \"rate\": 250 } ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Sales",
+          "request": { "method": "GET", "url": "http://localhost:5000/api/sales" }
+        },
+        {
+          "name": "Get Sale by ID",
+          "request": { "method": "GET", "url": "http://localhost:5000/api/sales/S-123" }
+        }
+      ]
+    },
+    {
+      "name": "Purchases",
+      "item": [
+        {
+          "name": "Create Purchase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:5000/api/purchases", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "purchases"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"purchase\": { \"invoice_number\": \"PUR001\", \"total_amount\": 1000 },\n  \"items\": [ { \"product_id\": \"PR1\", \"quantity\": 5, \"rate\": 200 } ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Purchases",
+          "request": { "method": "GET", "url": "http://localhost:5000/api/purchases" }
+        },
+        {
+          "name": "Get Purchase by ID",
+          "request": { "method": "GET", "url": "http://localhost:5000/api/purchases/P-123" }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Create Transaction",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:5000/api/transactions", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "transactions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tx_type\": \"bill_to_bill\",\n  \"allocations\": [\n    { \"bill_type\": \"sale\", \"bill_id\": \"S-123\", \"applied_amount\": 200 },\n    { \"bill_type\": \"purchase\", \"bill_id\": \"P-123\", \"applied_amount\": 200 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Open Bills",
+          "request": { "method": "GET", "url": "http://localhost:5000/api/bills/sale/open" }
+        },
+        {
+          "name": "Get Transaction by ID",
+          "request": { "method": "GET", "url": "http://localhost:5000/api/transactions/TX-123" }
+        }
+      ]
+    }
+  ]
+}
