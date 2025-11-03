@@ -75,7 +75,7 @@ class _SaleBillScreenState extends State<SaleBillScreen> {
       };
     }).toList();
 
-    final created = await widget.api.createSale(
+    await widget.api.createSale(
       invoiceNumber: _invoiceController.text.trim().isEmpty
           ? 'INV-S-${DateTime.now().millisecondsSinceEpoch}'
           : _invoiceController.text.trim(),
@@ -86,19 +86,9 @@ class _SaleBillScreenState extends State<SaleBillScreen> {
       totalGst: totalGst,
     );
 
-    // Robust extraction of ID from returned object
-    if (created.isEmpty) return null;
-    String? saleId = (created['sale_id'] ?? created['_id'] ?? created['id'])?.toString();
-    if (saleId == null) {
-      // search nested maps
-      for (final v in created.values) {
-        if (v is Map) {
-          saleId = (v['sale_id'] ?? v['_id'] ?? v['id'])?.toString();
-          if (saleId != null) break;
-        }
-      }
-    }
-    return saleId;
+    // The createSale API does not return a value (void), so we cannot extract an ID here.
+    // Caller will receive null and should handle post-create actions accordingly.
+    return null;
   }
 
   Future<void> _saveBill({bool payNow = false}) async {
